@@ -2,7 +2,7 @@
 
 from homeassistant.core import HomeAssistant
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry, MockUser
+from pytest_homeassistant.common import MockConfigEntry, MockUser
 
 from custom_components.lego.const import CONF_SHARED, CONF_USERS, DOMAIN
 from custom_components.lego.diagnostics import async_get_config_entry_diagnostics

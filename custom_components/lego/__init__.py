@@ -6,6 +6,7 @@ from typing import Any
 
 from homeassistant.const import CONF_API_KEY, Platform
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import ConfigEntryError
 from homeassistant.helpers import (
     config_validation as cv,
     entity_registry as er,
@@ -80,7 +81,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     return True
 
 
-async def async_setup_entry(hass: HomeAssistant, entry: LegoConfigEntry) -> bool:
+async def async_setup_entry(hass: HomeAssistant, entry: LegoConfigEntry) -> None:
     """Set up a Brickset account from a config entry."""
     # Before anything can fail, so an account that cannot load still has the panel
     # to say why.
@@ -170,17 +171,15 @@ async def async_setup_entry(hass: HomeAssistant, entry: LegoConfigEntry) -> bool
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     await async_refresh_panel(hass)
-    return True
 
 
-async def async_migrate_entry(hass: HomeAssistant, entry: LegoConfigEntry) -> bool:
+async def async_migrate_entry(hass: HomeAssistant, entry: LegoConfigEntry) -> None:
     """Drop the watchlist and its sensors, then share accounts made before users."""
     if entry.version > 2:
-        _LOGGER.error(
-            "Cannot read a LEGO entry saved by a newer version (%s); upgrade first",
-            entry.version,
+        raise ConfigEntryError(
+            f"Cannot read a LEGO entry saved by a newer version ({entry.version});"
+            " upgrade first"
         )
-        return False
     if entry.version == 1:
         _migrate_watchlist(hass, entry)
     if entry.minor_version < 2:
@@ -196,7 +195,6 @@ async def async_migrate_entry(hass: HomeAssistant, entry: LegoConfigEntry) -> bo
         if options.get(CONF_CATALOGUE_INTERVAL) == PREVIOUS_CATALOGUE_INTERVAL_DAYS:
             options[CONF_CATALOGUE_INTERVAL] = DEFAULT_CATALOGUE_INTERVAL_DAYS
         hass.config_entries.async_update_entry(entry, options=options, minor_version=3)
-    return True
 
 
 def _migrate_watchlist(hass: HomeAssistant, entry: LegoConfigEntry) -> None:
@@ -218,17 +216,15 @@ def _migrate_watchlist(hass: HomeAssistant, entry: LegoConfigEntry) -> None:
     )
 
 
-async def async_unload_entry(hass: HomeAssistant, entry: LegoConfigEntry) -> bool:
+async def async_unload_entry(hass: HomeAssistant, entry: LegoConfigEntry) -> None:
     """Unload a config entry."""
-    unloaded = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
-    if unloaded:
-        if entry.runtime_data.catalogue is not None:
-            await entry.runtime_data.catalogue.async_save_if_dirty()
-        if entry.runtime_data.cache is not None:
-            # A reload reads the file at once, before a delayed write would land.
-            await entry.runtime_data.cache.async_flush()
-        await async_refresh_panel(hass)
-    return unloaded
+    await hass.config_entries.async_unload_platforms_or_raise(entry, PLATFORMS)
+    if entry.runtime_data.catalogue is not None:
+        await entry.runtime_data.catalogue.async_save_if_dirty()
+    if entry.runtime_data.cache is not None:
+        # A reload reads the file at once, before a delayed write would land.
+        await entry.runtime_data.cache.async_flush()
+    await async_refresh_panel(hass)
 
 
 async def async_remove_entry(hass: HomeAssistant, entry: LegoConfigEntry) -> None:

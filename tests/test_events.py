@@ -8,10 +8,7 @@ from homeassistant.core import Event, HomeAssistant, callback
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.util import dt as dt_util
 import pytest
-from pytest_homeassistant_custom_component.common import (
-    MockConfigEntry,
-    async_fire_time_changed,
-)
+from pytest_homeassistant.common import MockConfigEntry, async_fire_time_changed
 
 from custom_components.lego.const import (
     CONF_THEMES,
@@ -267,7 +264,8 @@ async def test_next_year_joins_once_brickset_files_a_set_under_it(
     brickset.theme_sets.append(
         make_set(70, "42250-1", "January Technic", theme="Technic", year=2027)
     )
-    await feeds.async_refresh()
+    freezer.tick(timedelta(hours=13))
+    async_fire_time_changed(hass)
     await hass.async_block_till_done()
 
     theme_years = [c["year"] for c in brickset.get_sets_calls if "theme" in c]
@@ -293,11 +291,11 @@ async def test_next_year_falls_back_to_the_season_without_get_themes(
     brickset.themes_error = "Service temporarily unavailable"
     freezer.move_to("2026-08-31 12:00:00+00:00")
     await setup_integration(hass, mock_config_entry)
-    feeds = mock_config_entry.runtime_data.feeds
     assert [c["year"] for c in brickset.get_sets_calls if "theme" in c] == [2026]
 
     freezer.move_to("2026-09-01 12:00:00+00:00")
-    await feeds.async_refresh()
+    async_fire_time_changed(hass)
+    await hass.async_block_till_done()
 
     theme_years = [c["year"] for c in brickset.get_sets_calls if "theme" in c]
     assert theme_years[-2:] == [2026, 2027]
@@ -331,10 +329,12 @@ async def test_feeds_poll_nothing_with_nothing_followed(
     feeds = mock_config_entry.runtime_data.feeds
     assert feeds.update_interval is None
 
-    await feeds.async_refresh()
+    freezer.tick(timedelta(hours=25))
+    async_fire_time_changed(hass)
+    await hass.async_block_till_done()
 
     assert [c for c in brickset.get_sets_calls if "theme" in c or "year" in c] == []
-    assert feeds.data.themes == {}
+    assert feeds.data is None
 
 
 async def test_themes_past_a_page_raise_a_repair(
@@ -342,6 +342,7 @@ async def test_themes_past_a_page_raise_a_repair(
     brickset: BricksetServer,
     mock_config_entry: MockConfigEntry,
     issue_registry: ir.IssueRegistry,
+    freezer: FrozenDateTimeFactory,
 ) -> None:
     """The user hears when the followed themes stop fitting one call."""
     year = dt_util.now().year
@@ -362,7 +363,9 @@ async def test_themes_past_a_page_raise_a_repair(
     assert len(feeds.data.themes["Technic"]) == 600
 
     del brickset.theme_sets[400:]
-    await feeds.async_refresh()
+    freezer.tick(timedelta(hours=13))
+    async_fire_time_changed(hass)
+    await hass.async_block_till_done()
 
     assert issue_registry.async_get_issue(DOMAIN, issue_id) is None
     assert feeds.poll_cost == 1
@@ -381,7 +384,6 @@ async def test_a_get_themes_failure_reuses_its_last_answer(
         make_set(70, "42250-1", "January Technic", theme="Technic", year=2027)
     )
     await setup_integration(hass, mock_config_entry)
-    feeds = mock_config_entry.runtime_data.feeds
 
     events: list[Event] = []
 
@@ -392,9 +394,12 @@ async def test_a_get_themes_failure_reuses_its_last_answer(
     hass.bus.async_listen(EVENT_NEW_SET, record)
     # July is before the September fallback, so the month rule would drop 2027.
     brickset.themes_error = "Service temporarily unavailable"
-    await feeds.async_refresh()
+    freezer.tick(timedelta(hours=13))
+    async_fire_time_changed(hass)
+    await hass.async_block_till_done()
     brickset.themes_error = None
-    await feeds.async_refresh()
+    freezer.tick(timedelta(hours=13))
+    async_fire_time_changed(hass)
     await hass.async_block_till_done()
 
     theme_years = [c["year"] for c in brickset.get_sets_calls if "theme" in c]
@@ -428,7 +433,10 @@ async def test_the_paging_repair_goes_when_no_theme_is_followed(
 
 
 async def test_wishlist_availability_change_fires_an_event(
-    hass: HomeAssistant, brickset: BricksetServer, mock_config_entry: MockConfigEntry
+    hass: HomeAssistant,
+    brickset: BricksetServer,
+    mock_config_entry: MockConfigEntry,
+    freezer: FrozenDateTimeFactory,
 ) -> None:
     """A wanted set going from retail to retired is worth an automation's notice."""
     await setup_integration(hass, mock_config_entry)
@@ -440,7 +448,8 @@ async def test_wishlist_availability_change_fires_an_event(
 
     hass.bus.async_listen(EVENT_WANTED_CHANGED, record)
     brickset.wanted[0]["availability"] = "Retired"
-    await mock_config_entry.runtime_data.collection.async_refresh()
+    freezer.tick(mock_config_entry.runtime_data.collection.update_interval)
+    async_fire_time_changed(hass)
     await hass.async_block_till_done()
 
     assert len(events) == 1
@@ -450,7 +459,10 @@ async def test_wishlist_availability_change_fires_an_event(
 
 
 async def test_new_set_event_prices_in_the_chosen_region(
-    hass: HomeAssistant, brickset: BricksetServer, mock_config_entry: MockConfigEntry
+    hass: HomeAssistant,
+    brickset: BricksetServer,
+    mock_config_entry: MockConfigEntry,
+    freezer: FrozenDateTimeFactory,
 ) -> None:
     """An American user hears the US price, not the UK one."""
     mock_config_entry.add_to_hass(hass)
@@ -477,7 +489,8 @@ async def test_new_set_event_prices_in_the_chosen_region(
         "dateFirstAvailable": "2025-03-01T00:00:00Z",
     }
     brickset.theme_sets.insert(0, new)
-    await mock_config_entry.runtime_data.feeds.async_refresh()
+    freezer.tick(timedelta(hours=13))
+    async_fire_time_changed(hass)
     await hass.async_block_till_done()
 
     assert [event.data["retail_price"] for event in events] == [119.99]
@@ -505,7 +518,9 @@ async def test_an_empty_next_year_is_not_asked_for_again_until_the_claim_changes
 
     # The claim is believed once; the empty answer is remembered.
     assert next_year_calls() == 1
-    await feeds.async_refresh()
+    freezer.tick(timedelta(hours=13))
+    async_fire_time_changed(hass)
+    await hass.async_block_till_done()
     assert next_year_calls() == 1
     assert feeds.poll_cost == 1
 
@@ -514,10 +529,14 @@ async def test_an_empty_next_year_is_not_asked_for_again_until_the_claim_changes
     brickset.theme_sets.append(
         make_set(70, "42250-1", "January Technic", theme="Technic", year=2027)
     )
-    await feeds.async_refresh()
+    freezer.tick(timedelta(hours=13))
+    async_fire_time_changed(hass)
+    await hass.async_block_till_done()
     assert next_year_calls() == 2
     assert "42250-1" in {s.number for s in feeds.data.themes["Technic"]}
 
     # Now it holds sets, so it is asked for every poll.
-    await feeds.async_refresh()
+    freezer.tick(timedelta(hours=13))
+    async_fire_time_changed(hass)
+    await hass.async_block_till_done()
     assert next_year_calls() == 3
