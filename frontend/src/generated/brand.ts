@@ -32,7 +32,7 @@ export const LOGO: SvgNode = {
     {
       tag: "g",
       attrs: {
-        "stroke-width": "0.5",
+        "stroke-width": "1.1",
         fill: "none",
         "stroke-linecap": "round",
         style:
@@ -61,7 +61,7 @@ export const LOGO: SvgNode = {
     {
       tag: "g",
       attrs: {
-        "stroke-width": "0.5",
+        "stroke-width": "1.1",
         "stroke-linejoin": "round",
         style:
           "stroke:color-mix(in srgb, var(--primary-color, #009ac7) 42%, black)",
@@ -72,7 +72,7 @@ export const LOGO: SvgNode = {
           attrs: {
             d: "M41.091,16.236 v5.043 a8.909,5.143 0 0 0 17.817,0 v-5.043 z",
             style:
-              "fill:color-mix(in srgb, var(--primary-color, #009ac7) 80%, black)",
+              "fill:color-mix(in srgb, var(--primary-color, #009ac7) 68%, black)",
           },
         },
         {
@@ -82,7 +82,8 @@ export const LOGO: SvgNode = {
             cy: "16.236",
             rx: "8.909",
             ry: "5.143",
-            style: "fill:var(--primary-color, #009ac7)",
+            style:
+              "fill:color-mix(in srgb, var(--primary-color, #009ac7) 83%, white)",
           },
         },
       ],
@@ -90,7 +91,7 @@ export const LOGO: SvgNode = {
     {
       tag: "g",
       attrs: {
-        "stroke-width": "0.5",
+        "stroke-width": "1.1",
         "stroke-linejoin": "round",
         style:
           "stroke:color-mix(in srgb, var(--primary-color, #009ac7) 42%, black)",
@@ -101,7 +102,7 @@ export const LOGO: SvgNode = {
           attrs: {
             d: "M18.091,29.515 v5.043 a8.909,5.143 0 0 0 17.817,0 v-5.043 z",
             style:
-              "fill:color-mix(in srgb, var(--primary-color, #009ac7) 80%, black)",
+              "fill:color-mix(in srgb, var(--primary-color, #009ac7) 68%, black)",
           },
         },
         {
@@ -111,7 +112,8 @@ export const LOGO: SvgNode = {
             cy: "29.515",
             rx: "8.909",
             ry: "5.143",
-            style: "fill:var(--primary-color, #009ac7)",
+            style:
+              "fill:color-mix(in srgb, var(--primary-color, #009ac7) 83%, white)",
           },
         },
       ],
@@ -119,7 +121,7 @@ export const LOGO: SvgNode = {
     {
       tag: "g",
       attrs: {
-        "stroke-width": "0.5",
+        "stroke-width": "1.1",
         "stroke-linejoin": "round",
         style:
           "stroke:color-mix(in srgb, var(--primary-color, #009ac7) 42%, black)",
@@ -130,7 +132,7 @@ export const LOGO: SvgNode = {
           attrs: {
             d: "M64.091,29.515 v5.043 a8.909,5.143 0 0 0 17.817,0 v-5.043 z",
             style:
-              "fill:color-mix(in srgb, var(--primary-color, #009ac7) 80%, black)",
+              "fill:color-mix(in srgb, var(--primary-color, #009ac7) 68%, black)",
           },
         },
         {
@@ -140,7 +142,8 @@ export const LOGO: SvgNode = {
             cy: "29.515",
             rx: "8.909",
             ry: "5.143",
-            style: "fill:var(--primary-color, #009ac7)",
+            style:
+              "fill:color-mix(in srgb, var(--primary-color, #009ac7) 83%, white)",
           },
         },
       ],
@@ -148,7 +151,7 @@ export const LOGO: SvgNode = {
     {
       tag: "g",
       attrs: {
-        "stroke-width": "0.5",
+        "stroke-width": "1.1",
         "stroke-linejoin": "round",
         style:
           "stroke:color-mix(in srgb, var(--primary-color, #009ac7) 42%, black)",
@@ -159,7 +162,7 @@ export const LOGO: SvgNode = {
           attrs: {
             d: "M41.091,42.794 v5.043 a8.909,5.143 0 0 0 17.817,0 v-5.043 z",
             style:
-              "fill:color-mix(in srgb, var(--primary-color, #009ac7) 80%, black)",
+              "fill:color-mix(in srgb, var(--primary-color, #009ac7) 68%, black)",
           },
         },
         {
@@ -169,7 +172,8 @@ export const LOGO: SvgNode = {
             cy: "42.794",
             rx: "8.909",
             ry: "5.143",
-            style: "fill:var(--primary-color, #009ac7)",
+            style:
+              "fill:color-mix(in srgb, var(--primary-color, #009ac7) 83%, white)",
           },
         },
       ],
@@ -248,7 +252,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#A11507",
+                fill: "#8A1206",
                 d: "M12.51,15.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -329,7 +333,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#DE6E01",
+                fill: "#BD5E01",
                 d: "M12.51,15.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -356,7 +360,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#DE6E01",
+                fill: "#BD5E01",
                 d: "M29.83,25.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -437,7 +441,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#DFB60F",
+                fill: "#BF9C0C",
                 d: "M12.51,15.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -464,7 +468,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#DFB60F",
+                fill: "#BF9C0C",
                 d: "M29.83,25.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -491,7 +495,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#DFB60F",
+                fill: "#BF9C0C",
                 d: "M47.15,35.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -518,7 +522,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#DFB60F",
+                fill: "#BF9C0C",
                 d: "M64.47,45.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -599,7 +603,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#1C6034",
+                fill: "#18522C",
                 d: "M29.83,15.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -626,7 +630,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#1C6034",
+                fill: "#18522C",
                 d: "M12.51,25.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -653,7 +657,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#1C6034",
+                fill: "#18522C",
                 d: "M47.15,25.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -680,7 +684,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#1C6034",
+                fill: "#18522C",
                 d: "M29.83,35.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -707,7 +711,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#1C6034",
+                fill: "#18522C",
                 d: "M64.47,35.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -734,7 +738,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#1C6034",
+                fill: "#18522C",
                 d: "M47.15,45.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -761,7 +765,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#1C6034",
+                fill: "#18522C",
                 d: "M81.79,45.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -788,7 +792,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#1C6034",
+                fill: "#18522C",
                 d: "M64.47,55.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -870,7 +874,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#066FA1",
+                fill: "#055F8A",
                 d: "M12.51,15.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -897,7 +901,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#066FA1",
+                fill: "#055F8A",
                 d: "M29.83,25.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -924,7 +928,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#066FA1",
+                fill: "#055F8A",
                 d: "M47.15,35.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -951,7 +955,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#066FA1",
+                fill: "#055F8A",
                 d: "M64.47,45.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -978,7 +982,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#066FA1",
+                fill: "#055F8A",
                 d: "M81.79,55.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -1005,7 +1009,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#066FA1",
+                fill: "#055F8A",
                 d: "M99.11,65.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -1087,7 +1091,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#004499",
+                fill: "#003A83",
                 d: "M29.83,15.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -1114,7 +1118,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#004499",
+                fill: "#003A83",
                 d: "M12.51,25.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -1141,7 +1145,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#004499",
+                fill: "#003A83",
                 d: "M47.15,25.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -1168,7 +1172,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#004499",
+                fill: "#003A83",
                 d: "M29.83,35.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -1195,7 +1199,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#004499",
+                fill: "#003A83",
                 d: "M64.47,35.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -1222,7 +1226,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#004499",
+                fill: "#003A83",
                 d: "M47.15,45.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -1249,7 +1253,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#004499",
+                fill: "#003A83",
                 d: "M81.79,45.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -1276,7 +1280,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#004499",
+                fill: "#003A83",
                 d: "M64.47,55.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -1303,7 +1307,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#004499",
+                fill: "#003A83",
                 d: "M99.11,55.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -1330,7 +1334,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#004499",
+                fill: "#003A83",
                 d: "M81.79,65.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -1357,7 +1361,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#004499",
+                fill: "#003A83",
                 d: "M116.43,65.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -1384,7 +1388,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#004499",
+                fill: "#003A83",
                 d: "M99.11,75.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -1466,7 +1470,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#322B74",
+                fill: "#2B2563",
                 d: "M12.51,15.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -1493,7 +1497,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#322B74",
+                fill: "#2B2563",
                 d: "M29.83,25.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -1520,7 +1524,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#322B74",
+                fill: "#2B2563",
                 d: "M47.15,35.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -1547,7 +1551,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#322B74",
+                fill: "#2B2563",
                 d: "M64.47,45.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -1574,7 +1578,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#322B74",
+                fill: "#2B2563",
                 d: "M81.79,55.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -1601,7 +1605,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#322B74",
+                fill: "#2B2563",
                 d: "M99.11,65.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -1628,7 +1632,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#322B74",
+                fill: "#2B2563",
                 d: "M116.43,75.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -1655,7 +1659,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#322B74",
+                fill: "#2B2563",
                 d: "M133.75,85.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -1737,7 +1741,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#9153A2",
+                fill: "#7C478B",
                 d: "M29.83,15.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -1764,7 +1768,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#9153A2",
+                fill: "#7C478B",
                 d: "M12.51,25.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -1791,7 +1795,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#9153A2",
+                fill: "#7C478B",
                 d: "M47.15,25.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -1818,7 +1822,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#9153A2",
+                fill: "#7C478B",
                 d: "M29.83,35.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -1845,7 +1849,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#9153A2",
+                fill: "#7C478B",
                 d: "M64.47,35.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -1872,7 +1876,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#9153A2",
+                fill: "#7C478B",
                 d: "M47.15,45.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -1899,7 +1903,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#9153A2",
+                fill: "#7C478B",
                 d: "M81.79,45.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -1926,7 +1930,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#9153A2",
+                fill: "#7C478B",
                 d: "M64.47,55.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -1953,7 +1957,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#9153A2",
+                fill: "#7C478B",
                 d: "M99.11,55.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -1980,7 +1984,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#9153A2",
+                fill: "#7C478B",
                 d: "M81.79,65.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -2007,7 +2011,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#9153A2",
+                fill: "#7C478B",
                 d: "M116.43,65.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -2034,7 +2038,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#9153A2",
+                fill: "#7C478B",
                 d: "M99.11,75.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -2061,7 +2065,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#9153A2",
+                fill: "#7C478B",
                 d: "M133.75,75.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -2088,7 +2092,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#9153A2",
+                fill: "#7C478B",
                 d: "M116.43,85.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -2115,7 +2119,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#9153A2",
+                fill: "#7C478B",
                 d: "M151.07,85.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
@@ -2142,7 +2146,7 @@ export const RAINBOW: readonly Brick[] = [
             {
               tag: "path",
               attrs: {
-                fill: "#9153A2",
+                fill: "#7C478B",
                 d: "M133.75,95.93 v3.80 a6.71,3.87 0 0 0 13.42,0 v-3.80 z",
               },
             },
