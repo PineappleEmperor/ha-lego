@@ -10,11 +10,8 @@ from homeassistant.core import Event, HomeAssistant, callback
 from homeassistant.helpers import entity_registry as er
 from homeassistant.util import dt as dt_util
 import pytest
-from pytest_homeassistant_custom_component.common import (
-    MockConfigEntry,
-    async_fire_time_changed,
-)
-from pytest_homeassistant_custom_component.typing import WebSocketGenerator
+from pytest_homeassistant.common import MockConfigEntry, async_fire_time_changed
+from pytest_homeassistant.typing import WebSocketGenerator
 
 from custom_components.lego.const import (
     CONF_DAILY_CALL_BUDGET,
@@ -418,11 +415,12 @@ async def test_new_set_events_fire_when_following_every_theme(
     hass: HomeAssistant,
     brickset: BricksetServer,
     mock_config_entry: MockConfigEntry,
+    freezer: FrozenDateTimeFactory,
 ) -> None:
     """The default for new installs still announces new sets in watched themes."""
     today = dt_util.now().date()
     brickset.year_sets[:] = [_on(today, 1, "Known Technic", theme="Technic")]
-    entry = await setup_integration(
+    await setup_integration(
         hass, _with_releases(mock_config_entry, **{CONF_THEMES: ["Technic"]})
     )
     events: list[Event] = []
@@ -437,7 +435,8 @@ async def test_new_set_events_fire_when_following_every_theme(
         # Read in the same poll, but no one follows Icons.
         _on(today, 3, "New Icons", theme="Icons"),
     ]
-    await entry.runtime_data.feeds.async_refresh()
+    freezer.tick(timedelta(hours=25))
+    async_fire_time_changed(hass)
     await hass.async_block_till_done()
 
     assert [event.data["name"] for event in events] == ["New Technic"]
@@ -454,9 +453,11 @@ async def test_december_stops_asking_for_an_empty_next_year(
     freezer.move_to("2026-12-20 12:00:00+00:00")
     brickset.year_sets[:] = [_on(date(2026, 12, 1), 1, "December set")]
     brickset.theme_claims["Icons"] = (2027, 50)
-    entry = await setup_integration(hass, _with_releases(mock_config_entry))
+    await setup_integration(hass, _with_releases(mock_config_entry))
     assert [call["year"] for call in _year_calls(brickset)] == [2026, 2027]
 
-    await entry.runtime_data.feeds.async_refresh()
+    freezer.tick(timedelta(hours=25))
+    async_fire_time_changed(hass)
+    await hass.async_block_till_done()
 
     assert [call["year"] for call in _year_calls(brickset)] == [2026, 2027, 2026]

@@ -19,11 +19,8 @@ from homeassistant.helpers import (
 )
 from homeassistant.setup import async_setup_component
 import pytest
-from pytest_homeassistant_custom_component.common import (
-    MockConfigEntry,
-    async_fire_time_changed,
-)
-from pytest_homeassistant_custom_component.typing import WebSocketGenerator
+from pytest_homeassistant.common import MockConfigEntry, async_fire_time_changed
+from pytest_homeassistant.typing import WebSocketGenerator
 
 from custom_components.lego.const import (
     CONF_CATALOGUE_INTERVAL,
@@ -366,7 +363,10 @@ async def test_user_hash_is_used_not_password(
 
 
 async def test_a_failed_poll_after_setup_makes_entities_unavailable(
-    hass: HomeAssistant, brickset: BricksetServer, mock_config_entry: MockConfigEntry
+    hass: HomeAssistant,
+    brickset: BricksetServer,
+    mock_config_entry: MockConfigEntry,
+    freezer: FrozenDateTimeFactory,
 ) -> None:
     """A Brickset failure is not shown as current data; recovery brings it back."""
     await setup_integration(hass, mock_config_entry)
@@ -375,24 +375,30 @@ async def test_a_failed_poll_after_setup_makes_entities_unavailable(
     assert hass.states.get(owned).state == "4"
 
     brickset.get_sets_error = "Something broke upstream"
-    await collection.async_refresh()
+    freezer.tick(collection.update_interval)
+    async_fire_time_changed(hass)
     await hass.async_block_till_done()
     assert hass.states.get(owned).state == STATE_UNAVAILABLE
 
     brickset.get_sets_error = None
-    await collection.async_refresh()
+    freezer.tick(collection.update_interval)
+    async_fire_time_changed(hass)
     await hass.async_block_till_done()
     assert hass.states.get(owned).state == "4"
 
 
 async def test_an_expired_token_after_setup_asks_to_reconnect(
-    hass: HomeAssistant, brickset: BricksetServer, mock_config_entry: MockConfigEntry
+    hass: HomeAssistant,
+    brickset: BricksetServer,
+    mock_config_entry: MockConfigEntry,
+    freezer: FrozenDateTimeFactory,
 ) -> None:
     """A password changed on Brickset mid-run starts a reauth, not silent failure."""
     await setup_integration(hass, mock_config_entry)
 
     brickset.hash_valid = False
-    await mock_config_entry.runtime_data.collection.async_refresh()
+    freezer.tick(mock_config_entry.runtime_data.collection.update_interval)
+    async_fire_time_changed(hass)
     await hass.async_block_till_done()
 
     flows = hass.config_entries.flow.async_progress_by_handler(DOMAIN)

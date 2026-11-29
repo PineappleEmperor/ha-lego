@@ -8,8 +8,8 @@ from homeassistant.const import CONF_API_KEY, CONF_PASSWORD, CONF_REGION, CONF_U
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry, MockUser
-from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
+from pytest_homeassistant.common import MockConfigEntry, MockUser
+from pytest_homeassistant.test_util.aiohttp import AiohttpClientMocker
 
 from custom_components.lego.config_flow import estimated_daily_calls
 from custom_components.lego.const import (
@@ -58,6 +58,7 @@ async def test_user_flow(hass: HomeAssistant) -> None:
     await hass.async_block_till_done()
 
     assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["result"].unique_id == USERNAME
     assert result["title"] == USERNAME
     assert result["data"] == {
         CONF_API_KEY: API_KEY,
@@ -90,6 +91,7 @@ async def test_sharper_pictures_can_be_chosen_at_setup(hass: HomeAssistant) -> N
     await hass.async_block_till_done()
 
     assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["result"].unique_id == USERNAME
     assert result["options"][CONF_SHARP_PICTURES] is True
 
 
@@ -118,6 +120,7 @@ async def test_user_flow_asks_for_region_when_country_is_unmapped(
     await hass.async_block_till_done()
 
     assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["result"].unique_id == USERNAME
     assert result["options"][CONF_REGION] == "DE"
 
 
@@ -155,6 +158,7 @@ async def test_region_can_be_overridden_at_setup(hass: HomeAssistant) -> None:
     await hass.async_block_till_done()
 
     assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["result"].unique_id == USERNAME
     assert result["options"][CONF_REGION] == "US"
 
 
@@ -194,6 +198,14 @@ async def test_user_flow_errors(
         result["flow_id"], USER_INPUT
     )
     assert result["step_id"] == "region"
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_REGION: "UK"}
+    )
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {})
+    await hass.async_block_till_done()
+
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["result"].unique_id == USERNAME
 
 
 @pytest.mark.usefixtures("brickset")
@@ -201,6 +213,7 @@ async def test_user_flow_cannot_connect(
     hass: HomeAssistant, aioclient_mock: AiohttpClientMocker
 ) -> None:
     """A transport failure maps to cannot_connect."""
+    hass.config.country = "GB"
     aioclient_mock.clear_requests()
     aioclient_mock.post(
         "https://brickset.com/api/v3.asmx/checkKey",
@@ -216,12 +229,27 @@ async def test_user_flow_cannot_connect(
 
     assert result["errors"] == {"base": "cannot_connect"}
 
+    aioclient_mock.clear_requests()
+    BricksetServer(aioclient_mock)
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], USER_INPUT
+    )
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_REGION: "UK"}
+    )
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {})
+    await hass.async_block_till_done()
+
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["result"].unique_id == USERNAME
+
 
 @pytest.mark.usefixtures("brickset")
 async def test_user_flow_unexpected_error(
     hass: HomeAssistant, aioclient_mock: AiohttpClientMocker
 ) -> None:
     """An error Brickset does not classify maps to unknown."""
+    hass.config.country = "GB"
     aioclient_mock.clear_requests()
     aioclient_mock.post(
         "https://brickset.com/api/v3.asmx/checkKey",
@@ -237,6 +265,20 @@ async def test_user_flow_unexpected_error(
 
     assert result["type"] is FlowResultType.FORM
     assert result["errors"] == {"base": "unknown"}
+
+    aioclient_mock.clear_requests()
+    BricksetServer(aioclient_mock)
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], USER_INPUT
+    )
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_REGION: "UK"}
+    )
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {})
+    await hass.async_block_till_done()
+
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["result"].unique_id == USERNAME
 
 
 @pytest.mark.usefixtures("brickset")
@@ -300,6 +342,15 @@ async def test_reauth_flow_rejects_bad_password(
     assert result["type"] is FlowResultType.FORM
     assert result["errors"] == {"base": "invalid_auth"}
 
+    brickset.credentials_valid = True
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_API_KEY: API_KEY, CONF_PASSWORD: "hunter2"}
+    )
+    await hass.async_block_till_done()
+
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "reauth_successful"
+
 
 async def test_reconfigure_flow(
     hass: HomeAssistant, brickset: BricksetServer, mock_config_entry: MockConfigEntry
@@ -353,6 +404,16 @@ async def test_reconfigure_rejected_credentials_show_the_form_again(
     assert result["step_id"] == "reconfigure"
     assert result["errors"] == {"base": expected}
     assert dict(mock_config_entry.data) == saved
+
+    brickset.key_valid = True
+    brickset.credentials_valid = True
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], USER_INPUT
+    )
+    await hass.async_block_till_done()
+
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "reconfigure_successful"
 
 
 @pytest.mark.usefixtures("brickset")
