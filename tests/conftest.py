@@ -14,12 +14,8 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr
 from homeassistant.util import dt as dt_util
 import pytest
-from pytest_homeassistant_custom_component.common import (
-    CLIENT_ID,
-    MockConfigEntry,
-    MockUser,
-)
-from pytest_homeassistant_custom_component.test_util.aiohttp import (
+from pytest_homeassistant.common import CLIENT_ID, MockConfigEntry, MockUser
+from pytest_homeassistant.test_util.aiohttp import (
     AiohttpClientMocker,
     AiohttpClientMockResponse,
 )
@@ -28,7 +24,7 @@ from pytest_homeassistant_custom_component.test_util.aiohttp import (
 import custom_components  # noqa: F401
 from custom_components.lego.const import CONF_THEMES, CONF_USER_HASH, DOMAIN
 
-pytest_plugins = "pytest_homeassistant_custom_component"
+pytest_plugins = "pytest_homeassistant"
 
 
 @pytest.fixture(autouse=True)

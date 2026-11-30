@@ -6,13 +6,14 @@ from freezegun.api import FrozenDateTimeFactory
 from homeassistant.core import HomeAssistant
 from homeassistant.util import dt as dt_util
 import pytest
-from pytest_homeassistant_custom_component.common import (
-    MockConfigEntry,
-    async_fire_time_changed,
-)
+from pytest_homeassistant.common import MockConfigEntry, async_fire_time_changed
 
 from custom_components.lego.api import pages_spent
-from custom_components.lego.const import BRICKSET_DAILY_CALL_LIMIT
+from custom_components.lego.const import (
+    BRICKSET_DAILY_CALL_LIMIT,
+    DOMAIN,
+    SERVICE_REFRESH_COLLECTION,
+)
 from custom_components.lego.exceptions import BricksetQuotaError
 from custom_components.lego.panel import dashboard_payload
 from custom_components.lego.quota import (
@@ -25,7 +26,7 @@ from custom_components.lego.quota import (
     window_years,
 )
 
-from .conftest import BricksetServer, make_set, setup_integration
+from .conftest import BricksetServer, lego_device_id, make_set, setup_integration
 
 
 def test_reserve_and_record() -> None:
@@ -288,6 +289,7 @@ async def test_collection_poll_cost_matches_the_calls_it_makes(
     hass: HomeAssistant,
     brickset: BricksetServer,
     mock_config_entry: MockConfigEntry,
+    freezer: FrozenDateTimeFactory,
     owned: int,
     wanted: int,
     calls: int,
@@ -306,7 +308,9 @@ async def test_collection_poll_cost_matches_the_calls_it_makes(
     assert collection.poll_cost == calls
 
     before = len(brickset.get_sets_calls)
-    await collection.async_refresh()
+    freezer.tick(collection.update_interval)
+    async_fire_time_changed(hass)
+    await hass.async_block_till_done()
     spent = brickset.get_sets_calls[before:]
 
     assert len([c for c in spent if c.get("owned") or c.get("wanted")]) == calls
@@ -323,13 +327,17 @@ async def test_brickset_usage_is_rechecked_at_most_every_half_hour(
 ) -> None:
     """The free usage check is rate limited, so polls do not hammer it."""
     await setup_integration(hass, mock_config_entry)
-    collection = mock_config_entry.runtime_data.collection
     checks = brickset.usage_checks
+    target = {"device_id": lego_device_id(hass, mock_config_entry)}
 
     freezer.tick(timedelta(minutes=10))
-    await collection.async_refresh()
+    await hass.services.async_call(
+        DOMAIN, SERVICE_REFRESH_COLLECTION, target, blocking=True
+    )
     assert brickset.usage_checks == checks
 
     freezer.tick(timedelta(minutes=21))
-    await collection.async_refresh()
+    await hass.services.async_call(
+        DOMAIN, SERVICE_REFRESH_COLLECTION, target, blocking=True
+    )
     assert brickset.usage_checks == checks + 1

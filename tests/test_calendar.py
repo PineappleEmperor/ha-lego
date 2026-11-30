@@ -7,7 +7,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 from homeassistant.util import dt as dt_util
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry, async_fire_time_changed
 
 from .conftest import BricksetServer, make_set, setup_integration
 
@@ -97,7 +97,8 @@ async def test_release_calendar_follows_feed_updates(
             launch_date="2023-06-10T00:00:00Z",
         )
     )
-    await mock_config_entry.runtime_data.feeds.async_refresh()
+    freezer.tick(timedelta(hours=13))
+    async_fire_time_changed(hass)
     await hass.async_block_till_done()
 
     state = hass.states.get(RELEASES)

@@ -37,13 +37,14 @@ STUD_RISE = 1.5 / FOOTPRINT
 STUD_AT = (0.25, 0.75)
 
 TOP = "#18BCF2"
+STUD_TOP = "#3ECAF6"
 LEFT = "#159FD4"
 RIGHT = "#0B6E93"
-STUD_SIDE = "#1193C4"
+STUD_SIDE = "#0E7FA8"
 EDGE = "#064F6B"
 
 OUTER_STROKE = 2.0
-INNER_STROKE = 0.5
+INNER_STROKE = 1.1
 
 APEX = (50.0, 8.0)
 HALF_WIDTH = 46.0
@@ -109,7 +110,7 @@ def brick(a: float = HALF_WIDTH) -> str:
             f'<g stroke="{EDGE}" stroke-width="{INNER_STROKE}" stroke-linejoin="round">'
             f'<path fill="{STUD_SIDE}" d="M{cx - r:.3f},{cy:.3f} v{rise:.3f} '
             f'a{r:.3f},{ry:.3f} 0 0 0 {r * 2:.3f},0 v{-rise:.3f} z"/>'
-            f'<ellipse fill="{TOP}" cx="{cx:.3f}" cy="{cy:.3f}" '
+            f'<ellipse fill="{STUD_TOP}" cx="{cx:.3f}" cy="{cy:.3f}" '
             f'rx="{r:.3f}" ry="{ry:.3f}"/></g>'
         )
 
@@ -224,23 +225,28 @@ def part_svg(m: int, n: int, top: str, unit: float = 20.0) -> tuple[str, float]:
 
 
 def _shade(face: str) -> str:
-    """A face of the logo in the theme's primary colour, darkened as the brand is."""
+    """A face of the logo in the theme's primary colour, shaded as the brand is."""
     primary = "var(--primary-color, #009ac7)"
     if face == TOP:
         return primary
-    percent = round(_hls(face)[1] / _hls(TOP)[1] * 100)
+    base = _hls(TOP)[1]
+    target = _hls(face)[1]
+    if target > base:
+        percent = round((1 - (target - base) / (1 - base)) * 100)
+        return f"color-mix(in srgb, {primary} {percent}%, white)"
+    percent = round(target / base * 100)
     return f"color-mix(in srgb, {primary} {percent}%, black)"
 
 
 def themed_logo_svg() -> str:
     """The icon with each brick face in a shade of the theme's primary colour."""
-    global TOP, LEFT, RIGHT, STUD_SIDE, EDGE
-    kept = (TOP, LEFT, RIGHT, STUD_SIDE, EDGE)
-    TOP, LEFT, RIGHT, STUD_SIDE, EDGE = (_shade(face) for face in kept)
+    global TOP, STUD_TOP, LEFT, RIGHT, STUD_SIDE, EDGE
+    kept = (TOP, STUD_TOP, LEFT, RIGHT, STUD_SIDE, EDGE)
+    TOP, STUD_TOP, LEFT, RIGHT, STUD_SIDE, EDGE = (_shade(face) for face in kept)
     try:
         return icon_svg()
     finally:
-        TOP, LEFT, RIGHT, STUD_SIDE, EDGE = kept
+        TOP, STUD_TOP, LEFT, RIGHT, STUD_SIDE, EDGE = kept
 
 
 def _tree(element: ET.Element) -> dict[str, object]:

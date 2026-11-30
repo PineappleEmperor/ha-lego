@@ -62,9 +62,9 @@ One thing that is easy to get wrong if this is ever rewritten:
 The same script writes `frontend/src/generated/brand.ts`, which the panel imports:
 
 - **The logo as data**, each brick face a shade of the theme's `--primary-color`
-  (`color-mix` with black, at the brand's own lightness ratios), so the header logo
-  follows the user's theme. The sidebar and integration icons are the PNGs above and
-  cannot.
+  (`color-mix` with black or white, at the brand's own lightness ratios), so the header
+  logo follows the user's theme. The sidebar and integration icons are the PNGs above
+  and cannot.
 - **The rainbow**, eight real bricks the panel uses to fill empty space, lengths
   rising in pairs: 3005 1x1 Red, 3004 1x2 Orange, 3010 1x4 Yellow, 3001 2x4 Green,
   3009 1x6 Dark Azure, 2456 2x6 Blue, 3008 1x8 Dark Purple, 3007 2x8 Medium Lavender.
