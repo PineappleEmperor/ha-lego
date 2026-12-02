@@ -1,6 +1,7 @@
 {
   "domain": "lego",
   "name": "LEGO",
+  "categories": ["productivity_information"],
   "codeowners": ["@PineappleEmperor"],
   "config_flow": true,
   "dependencies": ["frontend", "http", "panel_custom", "websocket_api"],
