@@ -177,8 +177,9 @@ async def async_migrate_entry(hass: HomeAssistant, entry: LegoConfigEntry) -> No
     """Drop the watchlist and its sensors, then share accounts made before users."""
     if entry.version > 2:
         raise ConfigEntryError(
-            f"Cannot read a LEGO entry saved by a newer version ({entry.version});"
-            " upgrade first"
+            translation_domain=DOMAIN,
+            translation_key="entry_version_too_new",
+            translation_placeholders={"version": str(entry.version)},
         )
     if entry.version == 1:
         _migrate_watchlist(hass, entry)
