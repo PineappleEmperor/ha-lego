@@ -137,6 +137,9 @@
     "entry_not_loaded": {
       "message": "The LEGO entry {title} is not loaded."
     },
+    "entry_version_too_new": {
+      "message": "Cannot read a LEGO entry saved by a newer version ({version}); upgrade first."
+    },
     "limit_spent": {
       "message": "A refresh needs {cost} Brickset calls but all {limit} of today's are spent ({calls_today} used). They reset at midnight UTC."
     },
